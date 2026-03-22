@@ -1,3 +1,7 @@
+/**
+ * контейнер хранящий произвольное количество целых чисел
+ */
+
 public class Container {
     int[] array;
     int size;
@@ -7,6 +11,10 @@ public class Container {
         this.size=0;
     }
 
+    /**
+     * добавляет элемент в контейнер , если он заполнен то автоматически расширится
+     * @param value - добавляемый элемент
+     */
     public void add(int value){
         if(size == array.length){
             grow();
@@ -14,11 +22,28 @@ public class Container {
         array[size++]= value;
     }
 
+    /**
+     * вохращает элемент по идексу
+     * @param index - индекс элемента
+     * @return - значение элемента
+     * @throws IndexOutOfBoundsException - если индекс вне диапазона - ошибка
+     */
     public int get(int index){
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Нет такого индекса!");
+        }
         return array[index];
     }
 
+    /**
+     * Удаляет элемент по индексу
+     * @param index - индекс эдемента
+     * @throws IndexOutOfBoundsException - если индекс вне диапазона - ошибка
+     */
     public void remove(int index){
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Нет такого индекса!");
+        }
         for (int i=index;i<size-1;i++){
             array[i]=array[i+1];
         }
