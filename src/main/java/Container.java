@@ -26,7 +26,7 @@ public class Container {
     }
     private void grow(){
         int[] newArray= new int[array.length*2];
-        for(int i=0;i<array.length-1;i++){
+        for (int i=0;i<array.length-1;i++){
             newArray[i]=array[i];
         }
         array=newArray;
