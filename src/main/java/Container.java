@@ -56,6 +56,8 @@ public class Container {
         }
         array=newArray;
     }
-
+    public int size() {
+        return size;
+    }
 
 }
